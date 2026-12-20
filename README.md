@@ -9,7 +9,7 @@
 ╚═╝     ╚═╝  ╚═╝   ╚═╝   ╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚═╝      ╚═════╝ 
 ```
 
-** Template-driven payload generator — forge it, encode it, ship it.**
+Template-driven payload generator — forge it, encode it, ship it.
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](https://github.com/OverGlider/payload-forge/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
