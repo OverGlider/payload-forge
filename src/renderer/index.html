@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';" />
+  <title>PayloadForge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>PayloadForge</h1>
+      <span class="badge badge-made">made by deco</span>
+      <span id="bridge-status" class="badge">checking bridge…</span>
+    </header>
+    <div class="layout">
+      <aside id="sidebar" class="sidebar" aria-label="Payload categories"></aside>
+      <main class="content">
+        <section id="form-panel" class="panel" aria-label="Payload form"></section>
+        <section id="output-panel" class="panel" aria-label="Generated output"></section>
+      </main>
+    </div>
+  </div>
+  <script src="bundle.js"></script>
+</body>
+</html>

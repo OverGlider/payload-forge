@@ -1,0 +1,28 @@
+{
+  "name": "payload-forge",
+  "version": "0.1.0",
+  "description": "Desktop payload multitool/generator for red team, pentest and CTF (dual-use security tooling).",
+  "main": "dist/electron/main.js",
+  "private": true,
+  "author": "PayloadForge",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs && npm run bundle:renderer",
+    "bundle:renderer": "esbuild src/ui/renderer.ts --bundle --outfile=dist/src/renderer/bundle.js --format=iife --platform=browser --target=es2022 --log-level=warning",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test src/engine/*.test.ts src/catalog/*.test.ts src/ui/*.test.ts",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
