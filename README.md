@@ -11,7 +11,7 @@
 
 **⚒️ Template-driven payload generator — forge it, encode it, ship it.**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](https://github.com/deco/payload-forge/releases)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)](https://github.com/OverGlider/payload-forge/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-93%2F93_passing-brightgreen?style=flat-square)](#-testing)
 [![Templates](https://img.shields.io/badge/templates-19-orange?style=flat-square)](#-catalog)
@@ -110,7 +110,7 @@ payload-forge/
 ## 🛠️ Getting started
 
 ```bash
-git clone https://github.com/deco/payload-forge.git
+git clone https://github.com/OverGlider/payload-forge.git
 cd payload-forge
 npm install
 
